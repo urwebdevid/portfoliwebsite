@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ArcAtelier | Visionary Architecture Studio</title>
+    <!-- Google Fonts & Font Awesome 6 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1e2a32;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* custom variables */
+        :root {
+            --primary-dark: #1e2a32;
+            --primary-accent: #c7a252;
+            --primary-accent-light: #e4c483;
+            --gray-bg: #f8fafc;
+            --gray-border: #e2e8f0;
+            --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* header / navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--primary-dark);
+        }
+        .logo span {
+            color: var(--primary-accent);
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #2c3e44;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            color: var(--primary-accent);
+        }
+
+        /* hero */
+        .hero {
+            background: linear-gradient(112deg, rgba(30,42,50,0.85) 0%, rgba(30,42,50,0.65) 100%), url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 4rem;
+            padding: 100px 0 120px;
+            color: white;
+        }
+        .hero-content {
+            max-width: 700px;
+        }
+        .hero h1 {
+            font-size: 3.8rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        .btn-primary {
+            background: var(--primary-accent);
+            border: none;
+            padding: 14px 32px;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 40px;
+            color: #1e2a32;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .btn-primary:hover {
+            background: #dbb55e;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px -10px rgba(0,0,0,0.2);
+        }
+        .btn-outline-light {
+            background: transparent;
+            border: 1.5px solid white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 500;
+            margin-left: 1rem;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-outline-light:hover {
+            background: white;
+            color: var(--primary-dark);
+        }
+
+        /* section titles */
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-sub {
+            color: #5b6e7c;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+
+        /* projects grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0 4rem;
+        }
+        .project-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+        .project-img {
+            height: 240px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease;
+        }
+        .project-card:hover .project-img {
+            transform: scale(1.02);
+        }
+        .project-info {
+            padding: 1.6rem;
+        }
+        .project-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .project-info p {
+            color: #5b6e7c;
+        }
+
+        /* contact section = form + architectural info */
+        .contact-section {
+            background: var(--gray-bg);
+            border-radius: 48px;
+            padding: 3rem 0;
+            margin: 3rem 0 2rem;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        .contact-left h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .contact-left p {
+            margin-bottom: 2rem;
+            color: #2c3e44;
+        }
+        .feature-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+        .feature-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+        .feature-list i {
+            color: var(--primary-accent);
+            font-size: 1.3rem;
+            width: 28px;
+        }
+
+        /* form styling */
+        .form-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 32px;
+            box-shadow: var(--shadow-md);
+        }
+        .form-group {
+            margin-bottom: 1.3rem;
+        }
+        label {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        .required-star {
+            color: #e07c4c;
+            font-size: 0.8rem;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--gray-border);
+            border-radius: 20px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background-color: #fff;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 3px rgba(199, 162, 82, 0.2);
+        }
+        .error-msg {
+            color: #d9534f;
+            font-size: 0.75rem;
+            margin-top: 6px;
+            display: block;
+        }
+        .btn-submit {
+            background: var(--primary-dark);
+            color: white;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 8px;
+        }
+        .btn-submit:hover {
+            background: #2c3e44;
+            transform: translateY(-2px);
+        }
+        .success-message {
+            background: #dff0e6;
+            color: #2c6e3c;
+            padding: 12px;
+            border-radius: 24px;
+            text-align: center;
+            margin-top: 1rem;
+            font-weight: 500;
+            display: none;
+        }
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--gray-border);
+            margin-top: 4rem;
+            color: #5b6e7c;
+        }
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .navbar {
+                flex-direction: column;
+            }
+            .container {
+                padding: 0 24px;
+            }
+        }
+        @media (max-width: 580px) {
+            .hero {
+                padding: 60px 0;
+            }
+            .btn-outline-light {
+                margin-left: 0;
+                margin-top: 12px;
+                display: inline-block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">ARC<span>ATELIER</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Studio Inquiry</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- Hero section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>Architecture that <br>shapes the future</h1>
+            <p>Minimalist, timeless, human-centric — ARC Atelier crafts spaces where light, material, and nature converse.</p>
+            <div>
+                <a href="#contact" class="btn-primary">Start your project <i class="fas fa-arrow-right"></i></a>
+                <a href="#projects" class="btn-outline-light">Explore works</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Showcase -->
+    <div class="container" id="projects">
+        <h2 class="section-title">Signature creations</h2>
+        <p class="section-sub">Contemporary design meets poetic minimalism — each project tells a unique story.</p>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1600607686527-6fb886090705?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="project-info">
+                    <h3>Villa Serenità</h3>
+                    <p>Lombok, Indonesia — Open-air courtyards, local stone, immersive landscape.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1518005020951-eccb494ad742?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="project-info">
+                    <h3>Horizon Tower</h3>
+                    <p>Seoul, South Korea — Sustainable high-rise with vertical gardens.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="project-info">
+                    <h3>Residence Nila</h3>
+                    <p>Marrakech, Morocco — Earth tones, raw textures, indoor-outdoor flow.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact + Architecture Inquiry Form -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-left">
+                    <h2>Let’s build something iconic</h2>
+                    <p>Whether it’s a private residence, cultural hub, or masterplan — share your vision with our team of award-winning architects.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-drafting-compass"></i> Bespoke design & 3D visualization</li>
+                        <li><i class="fas fa-leaf"></i> Sustainable / Biophilic approach</li>
+                        <li><i class="fas fa-hard-hat"></i> End-to-end project management</li>
+                        <li><i class="fas fa-globe"></i> International portfolio across 12+ countries</li>
+                    </ul>
+                    <div style="margin-top: 2rem;">
+                        <i class="fas fa-map-marker-alt" style="color: var(--primary-accent); margin-right: 6px;"></i> India | Dubai | Russia
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <h3 style="font-size: 1.6rem; margin-bottom: 0.5rem;">Request consultation</h3>
+                    <p style="margin-bottom: 1.8rem; font-size: 0.9rem;">Fill the form — we’ll reply within 24h</p>
+                    
+                    <form id="architectureForm" action="#" method="post">
+                        <!-- Name -->
+                        <div class="form-group">
+                            <label>Full name <span class="required-star">*</span></label>
+                            <input type="text" id="fullName" placeholder="e.g. James Miller" autocomplete="name">
+                            <div class="error-msg" id="nameError"></div>
+                        </div>
+                        <!-- Age (required) -->
+                        <div class="form-group">
+                            <label>Age <span class="required-star">*</span> (18+ only)</label>
+                            <input type="number" id="age" placeholder="Years" min="18" max="100" step="1">
+                            <div class="error-msg" id="ageError"></div>
+                        </div>
+                        <!-- Gmail / Email -->
+                        <div class="form-group">
+                            <label>Email address <span class="required-star">*</span> (Gmail preferred)</label>
+                            <input type="email" id="email" placeholder="hello@gmail.com">
+                            <div class="error-msg" id="emailError"></div>
+                        </div>
+                        <!-- Phone (additional field) -->
+                        <div class="form-group">
+                            <label>Phone number <span style="font-weight:normal;">(optional)</span></label>
+                            <input type="tel" id="phone" placeholder="+1 234 567 890">
+                            <div class="error-msg" id="phoneError"></div>
+                        </div>
+                        <!-- Project type (select) -->
+                        <div class="form-group">
+                            <label>Project type</label>
+                            <select id="projectType">
+                                <option value="Residential">Residential — Villa / Apartment</option>
+                                <option value="Commercial">Commercial — Office / Retail</option>
+                                <option value="Cultural">Cultural / Museum</option>
+                                <option value="Interior">Interior Architecture</option>
+                                <option value="Landscape">Landscape & Masterplan</option>
+                            </select>
+                        </div>
+                        <!-- Message / requirements -->
+                        <div class="form-group">
+                            <label>Message or brief <span style="font-weight:normal;">(tell us about your vision)</span></label>
+                            <textarea id="message" rows="3" placeholder="Describe your project, site context, or design aspirations..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit"><i class="fas fa-pen-ruler"></i> Send inquiry</button>
+                        <div id="formSuccessMsg" class="success-message">
+                            ✓ Thank you! Our architecture team will connect within 24 hours.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© 2025 ARC ATELIER — Where form follows purpose. All concepts resonate with timeless architecture.</p>
+    <div style="margin-top: 12px; letter-spacing: 2px;">
+        <i class="fab fa-instagram"></i> <i class="fab fa-linkedin-in"></i> <i class="fab fa-behance"></i>
+    </div>
+</footer>
+
+<script>
+    (function() {
+        // DOM elements
+        const form = document.getElementById('architectureForm');
+        const nameInput = document.getElementById('fullName');
+        const ageInput = document.getElementById('age');
+        const emailInput = document.getElementById('email');
+        const phoneInput = document.getElementById('phone');
+        const projectType = document.getElementById('projectType');
+        const messageArea = document.getElementById('message');
+        
+        // error spans
+        const nameError = document.getElementById('nameError');
+        const ageError = document.getElementById('ageError');
+        const emailError = document.getElementById('emailError');
+        const phoneError = document.getElementById('phoneError');
+        const successDiv = document.getElementById('formSuccessMsg');
+        
+        // Helper to clear all error messages
+        function clearErrors() {
+            nameError.textContent = '';
+            ageError.textContent = '';
+            emailError.textContent = '';
+            phoneError.textContent = '';
+            successDiv.style.display = 'none';
+        }
+        
+        // Email validation (standard + mention that Gmail is accepted but any valid email works)
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // Phone validation optional: if phone not empty, must contain at least 7 digits/characters (basic check)
+        function isValidPhone(phone) {
+            if (phone.trim() === '') return true;
+            // allow spaces, +, digits, parentheses — at least 6 chars after trim
+            const cleaned = phone.replace(/[\s\-\(\)\+]/g, '');
+            return cleaned.length >= 6 && /^[0-9]+$/.test(cleaned);
+        }
+        
+        // main validation function
+        function validateForm() {
+            let isValid = true;
+            
+            // Name validation
+            const nameVal = nameInput.value.trim();
+            if (nameVal === '') {
+                nameError.textContent = 'Full name is required.';
+                isValid = false;
+            } else if (nameVal.length < 2) {
+                nameError.textContent = 'Enter a valid name (at least 2 characters).';
+                isValid = false;
+            } else {
+                nameError.textContent = '';
+            }
+            
+            // Age validation (required, integer, 18-100)
+            const ageVal = ageInput.value.trim();
+            if (ageVal === '') {
+                ageError.textContent = 'Age is required.';
+                isValid = false;
+            } else {
+                const ageNum = Number(ageVal);
+                if (isNaN(ageNum) || !Number.isInteger(ageNum) || ageNum < 18 || ageNum > 100) {
+                    ageError.textContent = 'Please provide a valid age between 18 and 100.';
+                    isValid = false;
+                } else {
+                    ageError.textContent = '';
+                }
+            }
+            
+            // Email validation
+            const emailVal = emailInput.value.trim();
+            if (emailVal === '') {
+                emailError.textContent = 'Email address is required.';
+                isValid = false;
+            } else if (!isValidEmail(emailVal)) {
+                emailError.textContent = 'Enter a valid email (e.g., name@gmail.com).';
+                isValid = false;
+            } else {
+                emailError.textContent = '';
+            }
+            
+            // Phone optional validation (if filled)
+            const phoneVal = phoneInput.value.trim();
+            if (phoneVal !== '' && !isValidPhone(phoneVal)) {
+                phoneError.textContent = 'Please enter a valid phone number (min 6 digits).';
+                isValid = false;
+            } else {
+                phoneError.textContent = '';
+            }
+            
+            return isValid;
+        }
+        
+        // Submit handler
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            clearErrors();
+            
+            const isFormValid = validateForm();
+            
+            if (isFormValid) {
+                // On success: display success message, optionally log data (professional simulation)
+                const formData = {
+                    name: nameInput.value.trim(),
+                    age: ageInput.value.trim(),
+                    email: emailInput.value.trim(),
+                    phone: phoneInput.value.trim() || 'not provided',
+                    projectType: projectType.value,
+                    message: messageArea.value.trim() || '—'
+                };
+                console.log('Architecture Inquiry Submitted:', formData);
+                
+                // Show success message with elegant styling
+                successDiv.style.display = 'block';
+                successDiv.textContent = '✓ Inquiry received! Our architectural consultant will reach you soon.';
+                
+                // Optional: reset fields? We keep filled for convenience, but can reset if needed? 
+                // To enhance UX, we do not reset all automatically; user can clear after success.
+                // But we can also gently scroll to success message
+                successDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                
+                // You could also reset after 4 seconds? No, professional to keep data. 
+                // But if user submits again, duplicate? We can disable button for 2 sec? Not needed but nice.
+                const submitBtn = form.querySelector('.btn-submit');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> Sent successfully';
+                submitBtn.disabled = true;
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 2500);
+                
+                // optional: after 4 seconds, fade success msg but keep it visible for next submissions
+                setTimeout(() => {
+                    if (successDiv.style.display === 'block') {
+                        // keep visible but do not remove completely (better to keep visible, but let user see)
+                        // we don't hide automatically because user may read.
+                    }
+                }, 5000);
+            } else {
+                // scroll to first error field
+                const firstErrorField = document.querySelector('.error-msg:not(:empty)');
+                if (firstErrorField) {
+                    firstErrorField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
+        
+        // Real-time inline removal of error when user starts typing (better UX)
+        nameInput.addEventListener('input', () => { if (nameError.textContent) nameError.textContent = ''; });
+        ageInput.addEventListener('input', () => { if (ageError.textContent) ageError.textContent = ''; });
+        emailInput.addEventListener('input', () => { if (emailError.textContent) emailError.textContent = ''; });
+        phoneInput.addEventListener('input', () => { if (phoneError.textContent) phoneError.textContent = ''; });
+    })();
+</script>
+</body>
+</html>
